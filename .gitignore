@@ -1,0 +1,14 @@
+# Local west workspace (created by `west init -l config` / `west update`)
+.west/
+zmk/
+zephyr/
+modules/
+
+# Build output
+build/
+firmware/
+*.uf2
+
+# OS / editor cruft
+.DS_Store
+*.swp
