@@ -1,0 +1,13 @@
+file_format: "1"
+id: oso
+name: Oso
+type: shield
+url: https://github.com/Renbro/oso-keyboard
+requires: [pro_micro]
+features:
+  - keys
+  - display
+  - studio
+siblings:
+  - oso_left
+  - oso_right

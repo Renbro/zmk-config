@@ -1,0 +1,7 @@
+#include "oso.dtsi"
+
+// The right PCB is a mirror with the same pins. Its columns follow the left
+// half's six in the matrix transform.
+&default_transform {
+    col-offset = <6>;
+};

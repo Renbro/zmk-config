@@ -1,0 +1,17 @@
+if SHIELD_OSO_LEFT || SHIELD_OSO_RENBRO_LEFT
+
+# Name must be less than 16 characters long!
+config ZMK_KEYBOARD_NAME
+    default "Oso"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+endif
+
+if SHIELD_OSO_LEFT || SHIELD_OSO_RENBRO_LEFT || SHIELD_OSO_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+endif

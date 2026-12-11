@@ -1,0 +1,3 @@
+// The left half again. Only the shield name differs, so ZMK uses
+// config/oso_renbro.keymap.
+#include "oso_left.overlay"

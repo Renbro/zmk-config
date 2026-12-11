@@ -1,0 +1,23 @@
+# What GitHub Actions builds. Each entry is one .uf2 file.
+#
+# The left half is the central: it holds the keymap and talks to the computer.
+# There is one left build per keymap, both with ZMK Studio over USB. The right
+# half has no keymap of its own, so one build serves both.
+---
+include:
+  - board: nice_nano_v2
+    shield: oso_left nice_view_adapter nice_view
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
+    artifact-name: oso_left-default
+  - board: nice_nano_v2
+    shield: oso_renbro_left nice_view_adapter nice_view
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
+    artifact-name: oso_left-renbro
+  - board: nice_nano_v2
+    shield: oso_right nice_view_adapter nice_view
+    artifact-name: oso_right
+  - board: nice_nano_v2
+    shield: settings_reset
+    artifact-name: settings_reset

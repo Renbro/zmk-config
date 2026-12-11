@@ -1,0 +1,11 @@
+# No whitespace after the comma or in the part name!
+config SHIELD_OSO_LEFT
+    def_bool $(shields_list_contains,oso_left)
+
+# The same left half, built with config/oso_renbro.keymap instead of
+# config/oso.keymap. ZMK picks the keymap by the shield's name.
+config SHIELD_OSO_RENBRO_LEFT
+    def_bool $(shields_list_contains,oso_renbro_left)
+
+config SHIELD_OSO_RIGHT
+    def_bool $(shields_list_contains,oso_right)

@@ -1,0 +1,123 @@
+// Default keymap
+// Converted from keyboards/oso/keymaps/vial in vial-qmk. QMK's layer 15 is
+// layer 3 here, with wireless controls in place of the QMK-only keys.
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/outputs.h>
+
+// As QMK's QUICK_TAP_TERM: tap a layer-tap key and hold it again within
+// 120 ms to repeat its key (Enter or Backspace) instead of the layer.
+&lt {
+    quick-tap-ms = <120>;
+};
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        base_layer {
+            display-name = "Base";
+            bindings = <
+                // Number row
+                &kp ESC       &kp N1        &kp N2        &kp N3        &kp N4        &kp N5        &kp N6        &kp N7        &kp N8        &kp N9        &kp N0        &kp DEL
+                // Top row
+                &kp TAB       &kp Q         &kp W         &kp E         &kp R         &kp T         &kp Y         &kp U         &kp I         &kp O         &kp P         &kp SQT
+                // Home row
+                &kp GRAVE     &kp A         &kp S         &kp D         &kp F         &kp G         &kp H         &kp J         &kp K         &kp L         &kp SEMI      &kp RBKT
+                // Bottom row
+                &kp LBKT      &kp Z         &kp X         &kp C         &kp V         &kp B         &kp N         &kp M         &kp COMMA     &kp DOT       &kp FSLH      &kp RALT
+                // Utility buttons: left outer, left inner, right inner, right outer
+                &kp MINUS     &kp EQUAL     &kp PSCRN     &kp BSLH
+                // 5-ways. Left: up, left, press, right, down. Right: up, right, press, left, down
+                &kp UP        &kp LEFT      &kp RET       &kp RIGHT     &kp DOWN      &kp PG_UP     &kp RIGHT     &kp SPACE     &kp LEFT      &kp PG_DN
+                // Thumbs: left outer to inner, right inner to outer
+                &kp LGUI      &kp LSHFT     &kp SPACE     &kp LCTRL     &kp LALT      &kp RGUI      &lt 2 RET     &lt 1 BSPC    &kp RSHFT     &kp RCTRL
+            >;
+        };
+
+        num_layer {
+            // Hold the right thumb's Backspace.
+            display-name = "Num";
+            bindings = <
+                // Number row
+                &kp F11       &kp F1        &kp F2        &kp F3        &kp F4        &kp F5        &kp F6        &kp F7        &kp F8        &kp F9        &kp F10       &kp F12
+                // Top row
+                &kp PRCNT     &kp FSLH      &kp N7        &kp N8        &kp N9        &kp ASTRK     &kp INS       &kp HOME      &kp PG_DN     &kp PG_UP     &kp END       &trans
+                // Home row
+                &trans        &kp DOT       &kp N4        &kp N5        &kp N6        &kp MINUS     &kp CAPS      &kp LEFT      &kp DOWN      &kp UP        &kp RIGHT     &trans
+                // Bottom row
+                &trans        &kp EQUAL     &kp N1        &kp N2        &kp N3        &kp PLUS      &kp PSCRN     &kp LC(LA(LEFT))  &kp LC(LA(RIGHT))  &kp LC(LS(LA(LEFT)))  &kp LC(LS(LA(RIGHT)))  &trans
+                // Utility buttons: left outer, left inner, right inner, right outer
+                &none         &none         &trans        &none
+                // 5-ways. Left: up, left, press, right, down. Right: up, right, press, left, down
+                &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans
+                // Thumbs: left outer to inner, right inner to outer
+                &trans        &trans        &kp N0        &trans        &trans        &trans        &trans        &trans        &trans        &trans
+            >;
+        };
+
+        sym_layer {
+            // Hold the right thumb's Enter.
+            display-name = "Sym";
+            bindings = <
+                // Number row
+                &mo 3         &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans
+                // Top row
+                &trans        &kp LPAR      &kp RPAR      &kp TILDE     &kp GRAVE     &trans        &trans        &trans        &trans        &kp CAPS      &trans        &kp C_VOL_UP
+                // Home row
+                &trans        &kp LBKT      &kp RBKT      &kp LBRC      &kp RBRC      &kp UNDER     &trans        &kp C_PREV    &kp C_PP      &kp C_MUTE    &kp C_NEXT    &kp C_VOL_DN
+                // Bottom row
+                &trans        &kp PIPE      &trans        &trans        &kp BSLH      &trans        &trans        &trans        &trans        &trans        &trans        &trans
+                // Utility buttons: left outer, left inner, right inner, right outer
+                &none         &none         &trans        &none
+                // 5-ways. Left: up, left, press, right, down. Right: up, right, press, left, down
+                &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans
+                // Thumbs: left outer to inner, right inner to outer
+                &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans
+            >;
+        };
+
+        system_layer {
+            // Hold Sym (the right thumb's Enter), then also hold Esc. The
+            // Bluetooth, output and Studio keys work from either half. Reset
+            // and bootloader act on the half they sit on: the right half's are
+            // on the number row, the left half's on its top row (Tab and W).
+            display-name = "System";
+            bindings = <
+                // Number row
+                &trans        &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &bt BT_CLR    &out OUT_TOG  &studio_unlock  &sys_reset    &bt BT_CLR_ALL  &bootloader
+                // Top row
+                &bootloader   &trans        &sys_reset    &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans
+                // Home row
+                &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans
+                // Bottom row
+                &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans
+                // Utility buttons: left outer, left inner, right inner, right outer
+                &none         &none         &trans        &none
+                // 5-ways. Left: up, left, press, right, down. Right: up, right, press, left, down
+                &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans
+                // Thumbs: left outer to inner, right inner to outer
+                &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans        &trans
+            >;
+        };
+
+        // Empty layers to fill in with ZMK Studio.
+        extra1_layer {
+            status = "reserved";
+        };
+
+        extra2_layer {
+            status = "reserved";
+        };
+
+        extra3_layer {
+            status = "reserved";
+        };
+
+        extra4_layer {
+            status = "reserved";
+        };
+    };
+};
