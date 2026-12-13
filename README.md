@@ -50,6 +50,12 @@ Sym (the right thumb's Enter), then also hold Esc, for the System layer:
 | Del | Right half into bootloader (the `NICENANO` drive) |
 | Tab / W | Left half into bootloader / restart |
 
+To pair a computer again, for example after removing the keyboard from it,
+the keyboard has to forget it too. Until both sides have, pairing fails
+quietly. On the System layer, select that computer's profile (1 to 5) and
+press 6. Then remove the keyboard on the computer if it's still listed, and
+pair it again.
+
 When USB is plugged in, the keyboard types over USB. Key 7 switches to
 Bluetooth while it stays plugged in, for example to charge, and the keyboard
 remembers that choice until you press it again.
